@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="sv" dit="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f15a24">
+<meta name="description" content="designochkod är en ideell förening i Helsingborg som erbjuder utbildning och utveckling inom webb, e-handel och AI. Vi stöttar svenskt föreningsliv och delar kunskap om design, kod och digital tillgänglighet.">
+<link rel="apple-touch-icon" sizes="180x180" href="bilder/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="bilder/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="bilder/favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+<title>designochkod.se</title>
+<link rel="canonical" href="https://designochkod.se/">
+<script data-goatcounter="https://designochkod.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KP2M6FMP"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+</script>
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="designochkod">
+<meta property="og:title" content="designochkod – utbildning och utveckling inom webb">
+<meta property="og:description" content="En ideell förening i Helsingborg för utbildning och utveckling inom webb, e-handel och AI. Vi stöttar föreningslivet och delar kunskap.">
+<meta property="og:url" content="https://designochkod.se/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="designochkod – utbildning och utveckling inom webb">
+<meta name="twitter:description" content="Utbildning och utveckling inom webb, e-handel och AI. En ideell förening i Helsingborg som stöttar föreningslivet.">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fffaf7;
+  --surface: #ffffff;
+  --surface-raised: #fff0e5;
+  --text: #211914;
+  --muted: #5d514a;
+  --accent: #f15a24;
+  --accent-strong: #c83c0e;
+  --accent-soft: #ffe0cf;
+  --border: #ead5c9;
+  --header-bg: rgb(255 250 247 / 90%);
+  --shadow: 0 1.2rem 3.5rem rgb(82 37 16 / 14%);
+  --focus: #174fc4;
+  --content: 1160px;
+  --radius: 0.5rem;
+  --button-primary-bg: #a9320b;
+  --button-primary-hover-bg: #842707;
+  --button-primary-text: #ffffff;
+  --button-surface-bg: var(--surface);
+  --button-surface-hover-bg: var(--surface-raised);
+  --button-surface-text: var(--text);
+  --button-disabled-bg: var(--surface-raised);
+  --button-disabled-text: var(--muted);
+}
+
+:root[data-theme="gray"] {
+  color-scheme: dark;
+  --bg: #161719;
+  --surface: #202225;
+  --surface-raised: #292c30;
+  --text: #f8f6f4;
+  --muted: #d0cbc7;
+  --accent: #ff7138;
+  --accent-strong: #ff9a6d;
+  --accent-soft: #47271b;
+  --border: #45403d;
+  --header-bg: rgb(22 23 25 / 91%);
+  --shadow: 0 1.2rem 3.5rem rgb(0 0 0 / 32%);
+  --focus: #a9c2ff;
+  --button-primary-bg: #ff9a6d;
+  --button-primary-hover-bg: #ffb18d;
+  --button-primary-text: #211914;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="orange"]) {
+    color-scheme: dark;
+    --bg: #161719;
+    --surface: #202225;
+    --surface-raised: #292c30;
+    --text: #f8f6f4;
+    --muted: #d0cbc7;
+    --accent: #ff7138;
+    --accent-strong: #ff9a6d;
+    --accent-soft: #47271b;
+    --border: #45403d;
+    --header-bg: rgb(22 23 25 / 91%);
+    --shadow: 0 1.2rem 3.5rem rgb(0 0 0 / 32%);
+    --focus: #a9c2ff;
+    --button-primary-bg: #ff9a6d;
+    --button-primary-hover-bg: #ffb18d;
+    --button-primary-text: #211914;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  line-height: 1.65;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+body:has(#mobile-menu:popover-open) {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  transform: translateY(-160%);
+  padding: 0.7rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.container {
+  width: min(var(--content), calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+.site-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--header-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  min-height: 76px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: fit-content;
+  font-size: clamp(1rem, 0.93rem + 0.25vw, 1.18rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2.45rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 900;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 1.75rem);
+}
+
+.desktop-nav a, .footer-links a {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.desktop-nav a:hover, .footer-links a:hover {
+  color: var(--accent-strong);
+}
+
+.header-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.theme-toggle {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 66px;
+  height: 38px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.theme-toggle::before {
+  position: absolute;
+  inset-block: 4px;
+  left: 4px;
+  width: 28px;
+  border-radius: 999px;
+  background: var(--button-primary-bg);
+  content: "";
+  transition: transform 180ms ease;
+}
+
+:root[data-theme="gray"] .theme-toggle::before {
+  transform: translateX(28px);
+}
+
+.theme-toggle svg {
+  z-index: 1;
+  width: 17px;
+  height: 17px;
+  margin-inline: auto;
+  fill: none;
+  stroke: var(--text);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.theme-toggle[aria-pressed="true"] .icon-moon,
+.theme-toggle[aria-pressed="false"] .icon-sun {
+  stroke: var(--button-primary-text);
+}
+
+.button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.05rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  font-size: 0.96rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 150ms ease;
+  cursor: pointer;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  background: var(--button-primary-hover-bg);
+  color: var(--button-primary-text);
+}
+
+.button-secondary {
+  border-color: var(--border);
+  background: var(--button-surface-bg);
+  color: var(--button-surface-text);
+}
+
+.button.button-secondary.footer {
+	font-size: 0.7rem;
+}
+
+.button-secondary:hover {
+  background: var(--button-surface-hover-bg);
+  color: var(--button-surface-text);
+}
+
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--button-surface-bg);
+  color: var(--button-surface-text);
+  cursor: pointer;
+}
+
+.menu-toggle:hover, .menu-close:hover {
+  background: var(--button-surface-hover-bg);
+  color: var(--button-surface-text);
+}
+
+.menu-toggle svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(88vw, 370px);
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 1.25rem;
+  border: 0;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transform: translateX(100%);
+  transition: transform 220ms ease, overlay 220ms ease allow-discrete, display 220ms ease allow-discrete;
+}
+
+.mobile-menu:popover-open {
+  display: flex;
+  flex-direction: column;
+  transform: translateX(0);
+}
+
+@starting-style {
+  .mobile-menu:popover-open {
+    transform: translateX(100%);
+  }
+}
+
+.menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.menu-close {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--button-surface-bg);
+  color: var(--button-surface-text);
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.mobile-nav {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: 1.25rem;
+}
+
+.mobile-nav a {
+  padding: 0.85rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.mobile-cta {
+  margin-top: auto;
+}
+
+.hero {
+  display: grid;
+  width: 100%;
+  min-height: calc(100svh - 76px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5.5rem);
+  padding: clamp(3rem, 7vw, 6.5rem) max(1.5rem, calc((100vw - var(--content)) / 2));
+  overflow: hidden;
+  background: radial-gradient(ellipse at 4% 90%, var(--accent-soft), transparent 45%), var(--bg);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.15rem;
+  color: var(--accent-strong);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 1.5rem;
+  height: 2px;
+  background: currentColor;
+  content: "";
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 12ch;
+  margin-bottom: 1.3rem;
+  font-size: clamp(2.75rem, 1.5rem + 5.7vw, 5.6rem);
+  line-height: 0.99;
+  letter-spacing: -0.065em;
+}
+
+h1 span {
+  color: var(--accent-strong);
+}
+
+.hero-copy > p:not(.eyebrow) {
+  max-width: 56ch;
+  margin-bottom: 1.7rem;
+  color: var(--muted);
+  font-size: clamp(1.02rem, 0.94rem + 0.42vw, 1.22rem);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.member-dots {
+  display: flex;
+  padding-left: 0.35rem;
+}
+
+.member-dots span {
+  width: 11px;
+  height: 11px;
+  margin-left: -0.35rem;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.member-dots span:nth-child(2) {
+  background: #f6a44d;
+}
+
+.member-dots span:nth-child(3) {
+  background: #7b9c84;
+}
+
+.hero-visual {
+  position: relative;
+  display: grid;
+  min-height: 440px;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: #fff0e4;
+  box-shadow: var(--shadow);
+}
+
+.hero-illustration {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+}
+
+.floating-card {
+  position: absolute;
+  right: 1rem;
+  bottom: 1.5rem;
+  width: min(270px, 75%);
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.floating-card strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--accent-strong);
+  font-size: 1.65rem;
+  line-height: 1.1;
+}
+
+.floating-card span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.section {
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.section-muted {
+  background: var(--surface-raised);
+}
+
+.section-heading {
+  max-width: 720px;
+  margin-bottom: 2.5rem;
+}
+
+.section-heading h2, .split-copy h2 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(2rem, 1.35rem + 3.1vw, 3.35rem);
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+}
+
+.section-heading > p:last-child, .split-copy p {
+  color: var(--muted);
+}
+
+.news-row, .stats, .pricing-grid {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 18px;
+}
+
+.news-card {
+  display: flex;
+  flex: 1 1 270px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  box-shadow: 0 0.4rem 1.3rem rgb(48 30 20 / 5%);
+}
+
+.news-card:nth-child(3n + 1) {
+  --card-color: #f15a24;
+  --card-tint: #ffe0cf;
+}
+
+.news-card:nth-child(3n + 2) {
+  --card-color: #48856f;
+  --card-tint: #e1f0e8;
+}
+
+.news-card:nth-child(3n) {
+  --card-color: #7561a8;
+  --card-tint: #eee9f8;
+}
+
+:root[data-theme="gray"] .news-card:nth-child(3n + 1) {
+  --card-color: #ff814d;
+  --card-tint: #47271b;
+}
+
+:root[data-theme="gray"] .news-card:nth-child(3n + 2) {
+  --card-color: #83c6a9;
+  --card-tint: #203b31;
+}
+
+:root[data-theme="gray"] .news-card:nth-child(3n) {
+  --card-color: #b5a0ee;
+  --card-tint: #322b42;
+}
+
+.news-image {
+  display: grid;
+  min-height: 180px;
+  place-items: center;
+  background: var(--card-tint);
+  color: var(--card-color);
+}
+
+.news-image svg {
+  width: 55%;
+  height: 55%;
+}
+
+.news-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px;
+}
+
+.news-body h3 {
+  margin-bottom: 0.55rem;
+  font-size: 1.2rem;
+}
+
+.news-body p {
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.news-body a {
+  align-self: flex-start;
+  margin-top: auto;
+  color: var(--card-color);
+  font-weight: 750;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: start;
+  gap: clamp(2rem, 7vw, 6rem);
+}
+
+.topic-panel {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.topic-panel h3 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+.topic-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topic-list li {
+  padding: 0.43rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  font-size: 0.88rem;
+}
+
+.cert-panel {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 1.2rem;
+  border-radius: 1rem;
+  background: var(--accent-soft);
+}
+
+.cert-badge {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  font-weight: 850;
+}
+
+.cert-panel p {
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+.stat {
+  flex: 1 1 200px;
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.stats {
+  margin-top: 2rem;
+}
+
+.stat strong {
+  display: block;
+  color: var(--accent-strong);
+  font-size: 1.7rem;
+  letter-spacing: -0.04em;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.price-card {
+  display: flex;
+  flex: 1 1 270px;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.price-card:nth-child(1) {
+  --price-color: #35634f;
+  --price-tint: #e1f0e8;
+}
+
+.price-card:nth-child(2) {
+  --price-color: #a9320b;
+  --price-tint: #ffe0cf;
+}
+
+.price-card:nth-child(3) {
+  --price-color: #5b497f;
+  --price-tint: #eee9f8;
+}
+
+:root[data-theme="gray"] .price-card:nth-child(1) {
+  --price-color: #83c6a9;
+  --price-tint: #203b31;
+}
+
+:root[data-theme="gray"] .price-card:nth-child(2) {
+  --price-color: #ff814d;
+  --price-tint: #47271b;
+}
+
+:root[data-theme="gray"] .price-card:nth-child(3) {
+  --price-color: #b5a0ee;
+  --price-tint: #322b42;
+}
+
+.price-card.featured {
+  border-color: var(--price-color);
+  box-shadow: var(--shadow);
+}
+
+.price-label {
+  color: var(--price-color);
+  font-weight: 750;
+}
+
+.price {
+  margin: 0.45rem 0 0.7rem;
+  color: var(--text);
+  font-size: clamp(2rem, 1.4rem + 2.5vw, 2.7rem);
+  font-weight: 850;
+  letter-spacing: -0.06em;
+}
+
+.price-card p:not(.price) {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.price-card .button {
+  margin-top: auto;
+  align-self: flex-start;
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
+}
+
+.price-card .button:hover {
+  background: var(--button-primary-hover-bg);
+  color: var(--button-primary-text);
+}
+
+.price-card .button-secondary {
+  border-color: var(--border);
+  background: var(--button-surface-bg);
+  color: var(--button-surface-text);
+}
+
+.price-card .button-secondary:hover {
+  background: var(--price-tint);
+  color: var(--button-surface-text);
+}
+
+.schedule-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.schedule {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.schedule th, .schedule td {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.schedule th {
+  background: var(--surface-raised);
+  font-weight: 750;
+}
+
+.schedule tr:last-child td {
+  border-bottom: 0;
+}
+
+.schedule td:nth-child(2), .schedule-note {
+  color: var(--muted);
+}
+
+.schedule-note {
+  margin-top: 0.8rem;
+  font-size: 0.92rem;
+}
+
+.membership {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2rem, 6vw, 4rem);
+  border-radius: 2rem;
+  background: #a9320b;
+  color: #ffffff;
+}
+
+:root[data-theme="gray"] .membership {
+  background: #842707;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="orange"]) .membership {
+    background: #842707;
+  }
+}
+
+.membership::after {
+  position: absolute;
+  top: -5rem;
+  right: -4rem;
+  width: 19rem;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 36%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2rem rgb(255 255 255 / 10%), 0 0 0 4rem rgb(255 255 255 / 7%);
+  content: "";
+  pointer-events: none;
+}
+
+.membership .eyebrow {
+  color: #ffffff;
+}
+
+.membership h2 {
+  max-width: 15ch;
+  margin-bottom: 0.8rem;
+  font-size: clamp(2rem, 1.3rem + 3.5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.membership p:not(.eyebrow) {
+  max-width: 58ch;
+  color: #fff7f2;
+}
+
+.membership .button {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;
+  color: #361707;
+}
+
+.membership .button:hover {
+  background: #fff0e8;
+  color: #361707;
+}
+
+.impact-note {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.site-footer {
+  padding-block: 3.5rem 1.5rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.footer-grid {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.footer-about {
+  flex: 1 1 300px;
+}
+
+.footer-column {
+  flex: 1 1 180px;
+}
+
+.footer-about p {
+  max-width: 38ch;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.footer-column h2 {
+  margin-bottom: 0.8rem;
+  font-size: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer-links span {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.tool-shell {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 0.4rem 1.3rem rgb(48 30 20 / 5%);
+}
+
+.tool-grid {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 18px;
+}
+
+.editor {
+  display: flex;
+  flex: 1 1 340px;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.editor-head, .editor-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  background: var(--surface-raised);
+}
+
+.editor-head label {
+  font-weight: 750;
+}
+
+.editor-head span, .editor-foot > span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.editor textarea {
+  display: block;
+  width: 100%;
+  min-height: 190px;
+  resize: vertical;
+  padding: 1rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  font: 0.88rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+  tab-size: 2;
+}
+
+textarea:focus {
+  border-top: 3px solid var(--focus);
+  border-bottom: 3px solid var(--focus);
+  border-radius: 10px;
+  outline: none;
+}
+
+.editor textarea:focus-visible {
+  outline-offset: -4px;
+}
+
+.editor-foot label, .editor-foot button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--button-surface-bg);
+  color: var(--button-surface-text);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.editor-foot label:hover, .editor-foot button:hover {
+  background: var(--button-surface-hover-bg);
+  color: var(--button-surface-text);
+}
+
+.editor-foot label:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.editor-foot input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.93rem;
+}
+
+.options input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--accent);
+}
+
+.tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.tool-actions .secondary {
+  border-color: var(--border);
+  background: var(--button-surface-bg);
+  color: var(--button-surface-text);
+}
+
+.tool-actions .secondary:hover {
+  background: var(--button-surface-hover-bg);
+  color: var(--button-surface-text);
+}
+
+.status {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.toast {
+  position: fixed;
+  z-index: 60;
+  right: 1rem;
+  bottom: 1rem;
+  display: none;
+  max-width: min(34rem, calc(100vw - 2rem));
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.toast.show {
+  display: flex;
+}
+
+.toast button {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--button-surface-bg);
+  color: var(--button-surface-text);
+  cursor: pointer;
+}
+
+.toast button:hover {
+  background: var(--button-surface-hover-bg);
+  color: var(--button-surface-text);
+}
+
+button:disabled, .button:disabled, .button[aria-disabled="true"] {
+  transform: none;
+  border-color: var(--border);
+  background: var(--button-disabled-bg);
+  color: var(--button-disabled-text);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+@media (max-width: 820px) {
+  .header-inner {
+    grid-template-columns: 1fr auto;
+  }
+
+  .desktop-nav, .desktop-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  .hero {
+    min-height: calc(100svh - 76px);
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-inline: max(1.5rem, calc((100vw - var(--content)) / 2));
+  }
+
+  .hero-visual, .hero-illustration {
+    min-height: 340px;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .container {
+    width: min(var(--content), calc(100% - 2rem));
+  }
+
+  .header-inner {
+    min-height: 68px;
+  }
+
+  .hero {
+    min-height: calc(100svh - 68px);
+    padding: 3.5rem 1rem 2rem;
+  }
+
+  .hero-visual, .hero-illustration {
+    min-height: 280px;
+  }
+
+  .footer-about, .footer-column {
+    flex-basis: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+
+  .editor {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 399px) {
+  .header-inner {
+    gap: 0.5rem;
+  }
+
+  .brand {
+    gap: 0.45rem;
+  }
+
+  .brand-mark {
+    width: 2.2rem;
+  }
+
+  .theme-toggle {
+    width: 60px;
+    height: 36px;
+  }
+
+  .theme-toggle::before {
+    width: 26px;
+  }
+
+  :root[data-theme="gray"] .theme-toggle::before {
+    transform: translateX(24px);
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Hoppa till innehållet</a>
+
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="#top" aria-label="designochkod, till startsidan">
+<span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+<span>designochkod</span>
+</a>
+
+<nav class="desktop-nav" aria-label="Huvudmeny">
+<a href="#om">Om oss</a>
+<a href="#utbildning">Utbildningar</a>
+<a href="#verktyg">Kodoptimerare</a>
+<a href="#priser">Priser</a>
+<a href="#traffar">Träffar</a>
+</nav>
+
+<div class="header-actions">
+<button class="theme-toggle" type="button" aria-label="Byt färgtema" aria-pressed="false" id="theme-toggle">
+<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+<circle cx="12" cy="12" r="4"></circle>
+<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+</svg>
+<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"></path>
+</svg>
+</button>
+<a class="button desktop-cta" href="#bli-medlem">Bli medlem <span aria-hidden="true">↗</span></a>
+<button class="menu-toggle" type="button" popovertarget="mobile-menu" aria-label="Öppna meny" aria-controls="mobile-menu">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</button>
+</div>
+</div>
+
+<nav class="mobile-menu" id="mobile-menu" popover="auto" aria-label="Mobilmeny">
+<div class="menu-top">
+<a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>designochkod</span></a>
+<button class="menu-close" type="button" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Stäng meny">×</button>
+</div>
+<div class="mobile-nav">
+<a href="#om">Om oss</a>
+<a href="#utbildning">Utbildningar</a>
+<a href="#verktyg">Kodoptimerare</a>
+<a href="#priser">Priser</a>
+<a href="#traffar">Träffar</a>
+</div>
+<a class="button mobile-cta" href="#bli-medlem">Bli medlem <span aria-hidden="true">↗</span></a>
+</nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+<div class="hero-copy">
+<h1 id="hero-title">En <span>bättre webb</span> börjar <span>med dig</span>.</h1>
+<p>Tillhandahåller föreläsningar och utbildningar inom front- och backend, e-handel och AI för det ideella och privata näringslivet samt offentlig sektor. Erbjuder även certifiering.</p>
+<div class="button-row">
+<a class="button" href="#utbildning">Upptäck vad vi gör <span aria-hidden="true">↓</span></a>
+<a class="button button-secondary" href="#priser">Se våra priser</a>
+</div>
+<div class="hero-note">
+<span class="member-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+<span>150 medlemmar. 30 redo att hjälpa er.</span>
+</div>
+</div>
+<div class="hero-visual">
+<svg class="hero-illustration" viewBox="0 0 720 560" role="img" aria-labelledby="illustration-title illustration-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="illustration-title">Föreningsliv och utbildning inom webben</title>
+<desc id="illustration-desc">En grupp människor samarbetar runt en skärm med kod, böcker och utbildningsmaterial.</desc>
+<defs>
+<linearGradient id="backgroundGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8ef"/><stop offset="1" stop-color="#ffd8bd"/></linearGradient>
+<linearGradient id="screenGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#292632"/><stop offset="1" stop-color="#494154"/></linearGradient>
+</defs>
+<rect width="720" height="560" rx="32" fill="url(#backgroundGradient)"/>
+<circle cx="592" cy="105" r="52" fill="#ffbf91" opacity=".6"/>
+<circle cx="114" cy="414" r="71" fill="#ffad76" opacity=".34"/>
+<path d="M60 454c80-48 141-35 218 0s177 34 285-5 121-29 157-11v122H60z" fill="#f8b27f" opacity=".35"/>
+<rect x="215" y="112" width="324" height="216" rx="18" fill="#fff" stroke="#d99b73" stroke-width="5"/>
+<rect x="232" y="130" width="290" height="177" rx="9" fill="url(#screenGradient)"/>
+<circle cx="249" cy="145" r="4" fill="#ff9b68"/><circle cx="263" cy="145" r="4" fill="#ffd071"/><circle cx="277" cy="145" r="4" fill="#8dd0a4"/>
+<path d="M260 180h89M260 202h139M260 224h106M260 246h159" stroke="#9c8eaa" stroke-width="7" stroke-linecap="round"/>
+<path d="M260 180h34M260 224h47M260 268h82" stroke="#ff9a62" stroke-width="7" stroke-linecap="round"/>
+<path d="M365 344h25v-16h-25z" fill="#b97751"/><path d="M328 349h100l-12-9h-76z" fill="#e7a274"/>
+<rect x="91" y="341" width="103" height="75" rx="12" fill="#fff7f0" stroke="#d99b73" stroke-width="4"/>
+<path d="M111 367h62M111 384h46M111 400h55" stroke="#e95420" stroke-width="6" stroke-linecap="round"/>
+<path d="M105 341v-19h76v19" fill="#f4bc91" stroke="#d99b73" stroke-width="4" stroke-linejoin="round"/>
+<rect x="544" y="328" width="83" height="96" rx="12" fill="#f49a65"/>
+<path d="M562 348h47M562 366h39M562 384h45" stroke="#fff4e9" stroke-width="6" stroke-linecap="round"/>
+<path d="M571 327v-18h28v18" fill="#ffd6b9"/>
+<circle cx="179" cy="288" r="29" fill="#744a3c"/><path d="M139 379c4-51 17-68 40-68s38 17 42 68z" fill="#f06a36"/><path d="M153 279c8-21 42-23 53 1-15-4-34-4-53-1z" fill="#43332f"/>
+<circle cx="521" cy="284" r="29" fill="#a96d50"/><path d="M477 377c5-49 20-67 44-67s39 18 44 67z" fill="#5f8c79"/><path d="M493 274c8-23 41-25 54 0-17-4-35-4-54 0z" fill="#3c302e"/>
+<circle cx="352" cy="373" r="34" fill="#c9865d"/><path d="M299 485c4-69 21-91 53-91s49 22 53 91z" fill="#df5a2b"/><path d="M321 361c8-27 48-32 63-1-21-6-41-6-63 1z" fill="#3e2d2a"/>
+<path d="M299 425l-35 27M405 425l34 22" stroke="#c9865d" stroke-width="17" stroke-linecap="round"/>
+<rect x="234" y="449" width="95" height="17" rx="8" fill="#f6c17e" transform="rotate(-9 234 449)"/>
+<path d="M248 450l74-12" stroke="#e95420" stroke-width="5" stroke-linecap="round"/>
+<path d="M415 441h80v13h-80z" fill="#fff5e8"/><path d="M429 431h55v10h-55z" fill="#e95420"/>
+<path d="M470 147l14-14 14 14-14 14z" fill="#ffb35d"/><path d="M598 243l9-9 9 9-9 9z" fill="#e95420"/>
+<circle cx="135" cy="190" r="8" fill="#e95420"/><circle cx="607" cy="459" r="8" fill="#f49a65"/>
+</svg>
+<div class="floating-card"><strong>25+ års kunskap</strong><span>inom design, utveckling, utbildning och e-handel</span></div>
+</div>
+</section>
+
+<section class="section" id="om" aria-labelledby="om-title">
+<div class="container">
+<div class="section-heading">
+<h2 id="om-title">Kunskap för alla. På riktigt.</h2>
+<p>designochkod är en ideell förening med inriktning på utbildning inom allt som rör front- och backend. Vi stöttar svenskt föreningsliv genom att donera överskott till <a href="https://helsingborg.se/omsorg-och-stod/funktionsnedsattning/stod-enligt-lss/daglig-verksamhet/dagliga-verksamheter-i-helsingborg/nexus/" target="_blank" rel="noopener noreferrer">Nexus Helsingborg</a> som arbetar med autism.<p>
+</div>
+<div class="news-row">
+<article class="news-card">
+<div class="news-image" aria-hidden="true">
+<svg viewBox="0 0 64 64" fill="none">
+<path
+d="M10 48h44M16 42l10-12 8 7 14-19"
+stroke="currentColor"
+stroke-width="4"
+stroke-linecap="round"
+stroke-linejoin="round"
+/>
+<circle cx="16" cy="18" r="6" stroke="currentColor" stroke-width="4" />
+<circle cx="48" cy="18" r="6" stroke="currentColor" stroke-width="4" />
+<path
+d="M22 18h20M16 24v8m32-8v8"
+stroke="currentColor"
+stroke-width="4"
+stroke-linecap="round"
+/>
+</svg>
+</div>
+
+<div class="news-body">
+<div class="meta">
+<span>Utbildning</span>
+<span>För alla från 12 år</span>
+</div>
+<h3>Lär tillsammans</h3>
+<p>Lokala utbildningsträffar där barn, ungdomar och vuxna lär sig webben och dess olika tekniker så som olika webbläsare, säkerhet och The Dark Web. Inget är svart/vitt.</p>
+<a href="#utbildning">
+Se utbildningarna <span aria-hidden="true">→</span>
+</a>
+</div>
+</article>
+
+<article class="news-card">
+<div class="news-image" aria-hidden="true">
+<svg viewBox="0 0 64 64" fill="none">
+<path
+d="M12 51h40M18 51V25h28v26M24 25V16h16v9M26 34h4m8 0h4M26 42h4m8 0h4"
+stroke="currentColor"
+stroke-width="4"
+stroke-linecap="round"
+stroke-linejoin="round"
+/>
+<path
+d="M8 25h48M32 7v7m-4-4 4-4 4 4"
+stroke="currentColor"
+stroke-width="4"
+stroke-linecap="round"
+stroke-linejoin="round"
+/>
+</svg>
+</div>
+
+<div class="news-body">
+<div class="meta">
+<span>Föreningsliv</span>
+<span>Webbplatser</span>
+</div>
+<h3>Stärk föreningslivet</h3>
+<p>Det svenska föreningslivet behöver synas och växa på en rad olika sätt. En webbplats och digital närvaro kräver mer än vad många tror för att synas.</p>
+<a href="#priser">
+Se föreningspris <span aria-hidden="true">→</span>
+</a>
+</div>
+</article>
+
+<article class="news-card">
+<div class="news-image" aria-hidden="true">
+<svg viewBox="0 0 64 64" fill="none">
+<rect
+x="10"
+y="13"
+width="44"
+height="31"
+rx="4"
+stroke="currentColor"
+stroke-width="4"
+/>
+<path
+d="M22 53h20M28 44v9m8-9v9M19 24h10m-10 8h7m12-8h7m-7 8h7"
+stroke="currentColor"
+stroke-width="4"
+stroke-linecap="round"
+/>
+</svg>
+</div>
+
+<div class="news-body">
+<div class="meta">
+<span>Offentlig sektor</span>
+<span>Webb och AI</span>
+</div>
+<h3>Utveckla offentlig verksamhet</h3>
+<p>Vi inleder gärna samarbete med Polisen, kommuner, landsting och/eller vård &amp; omsorg i syfte att förbättra tjänster och miljöer. Alla tjänster ska vara enkla att använda.</p>
+<a href="#priser">
+Prata om ett uppdrag <span aria-hidden="true">→</span>
+</a>
+</div>
+</article>
+</div>
+
+<div class="stats" aria-label="Föreningen i siffror">
+<div class="stat">
+<strong>150</strong>
+<span>medlemmar</span>
+</div>
+<div class="stat">
+<strong>30</strong>
+<span>medlemmar redo för uppdrag</span>
+</div>
+<div class="stat">
+<strong>10 dagar</strong>
+<span>normal leveranstid i arbetsdagar</span>
+</div>
+</div>
+</div>
+</section>
+
+<section
+class="section section-muted"
+id="utbildning"
+aria-labelledby="utbildning-title">
+
+<div class="container split">
+<div class="split-copy">
+<h2 id="utbildning-title">
+Domännamn. Server. Webbsida. Besökare. Optimering. Tillväxt.
+</h2>
+<p>
+Våra utbildningar passar både nybörjare och personer som vill fördjupa
+sina kunskaper. Vi blandar teori med praktiska övningar och verkliga
+projekt.
+</p>
+<p>
+<strong>Glöm inte:</strong> det är aldrig för sent att komma igång.
+Kolla in optimeringsverktyget nedan!
+</p>
+</div>
+
+<div class="topic-panel">
+<h3>Utbildningsområden</h3>
+<ul class="topic-list">
+<li>Domännamn</li>
+<li>DNS</li>
+<li>HTML, CSS &amp; JavaScript</li>
+<li>Python</li>
+<li>PHP</li>
+<li>Webbhotell, VPS &amp; Hosting</li>
+<li>Nginx &amp; Apache</li>
+<li>Säkerhet</li>
+<li>WordPress</li>
+<li>WooCommerce</li>
+<li>E-handel</li>
+</ul>
+
+<div class="cert-panel">
+<span class="cert-badge" aria-hidden="true">✓</span>
+<p>
+<strong>Certifierad kompetens</strong><br />
+Föreningen är certifierad inom HTML, CSS, JavaScript, Python och PHP
+och är berättigad att utbilda och certifiera privatpersoner och anställda.
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="verktyg" aria-labelledby="verktyg-title">
+<div class="container">
+<div class="section-heading">
+<h2 id="verktyg-title">Optimera HTML, CSS &amp; JS</h2>
+<p>Klistra in kod eller ladda upp ett dokument. Optimeringen körs lokalt i webbläsaren. Kompett utan begränsningar. Inget API. Kör hårt.</p>
+</div>
+<div class="tool-shell">
+<div class="tool-grid">
+<div class="editor">
+<div class="editor-head">
+<label for="html-in">HTML indata</label>
+<span>Input</span>
+</div>
+<textarea id="html-in" spellcheck="false" aria-label="HTML indata"></textarea>
+<div class="editor-foot">
+<span id="html-in-stat">0 rader · 0 KB</span>
+<label for="file-input">Välj fil
+<input id="file-input" type="file" accept=".css,.html,.htm,.js,.mjs,.txt">
+</label>
+</div>
+</div>
+<div class="editor">
+<div class="editor-head">
+<label for="html-out">HTML resultat</label>
+<span>Output</span>
+</div>
+<textarea id="html-out" spellcheck="false" aria-label="HTML resultat"></textarea>
+<div class="editor-foot">
+<span id="html-out-stat">0 rader · 0 KB</span>
+<button type="button" data-copy="html-out">Kopiera</button>
+</div>
+</div>
+<div class="editor">
+<div class="editor-head">
+<label for="css-in">CSS indata</label>
+<span>Input</span>
+</div>
+<textarea id="css-in" spellcheck="false" aria-label="CSS indata"></textarea>
+<div class="editor-foot">
+<span id="css-in-stat">0 rader · 0 KB</span>
+<button type="button" data-copy="css-in">Kopiera</button>
+</div>
+</div>
+<div class="editor">
+<div class="editor-head">
+<label for="css-out">CSS resultat</label>
+<span>Output</span>
+</div>
+<textarea id="css-out" spellcheck="false" aria-label="CSS resultat"></textarea>
+<div class="editor-foot">
+<span id="css-out-stat">0 rader · 0 KB</span>
+<button type="button" data-copy="css-out">Kopiera</button>
+</div>
+</div>
+<div class="editor">
+<div class="editor-head">
+<label for="js-in">JavaScript indata</label>
+<span>Input</span>
+</div>
+<textarea id="js-in" spellcheck="false" aria-label="JavaScript indata"></textarea>
+<div class="editor-foot">
+<span id="js-in-stat">0 rader · 0 KB</span>
+<button type="button" data-copy="js-in">Kopiera</button>
+</div>
+</div>
+<div class="editor">
+<div class="editor-head">
+<label for="js-out">JavaScript resultat</label>
+<span>Output</span>
+</div>
+<textarea id="js-out" spellcheck="false" aria-label="JavaScript resultat"></textarea>
+<div class="editor-foot">
+<span id="js-out-stat">0 rader · 0 KB</span>
+<button type="button" data-copy="js-out">Kopiera</button>
+</div>
+</div>
+</div>
+<div class="options">
+<label><input id="compress-js" type="checkbox" checked> Compress JavaScript</label>
+<label><input id="mangle-js" type="checkbox"> Mangle JavaScript</label>
+<label><input id="keep-comments" type="checkbox"> Behåll HTML-kommentarer</label>
+</div>
+<div class="tool-actions">
+<button class="button" id="optimize" type="button">Optimera kod</button>
+<button class="button secondary" id="clear" type="button">Rensa fält</button>
+</div>
+<p class="status" id="tool-status" role="status" aria-live="polite">Redo för rock-n-roll.</p>
+</div>
+</div>
+</section>
+
+<section class="section section-muted" id="offentlig-sektor" aria-labelledby="offentlig-sektor-title">
+<div class="container">
+<div class="split">
+<div class="split-copy">
+<h2 id="offentlig-sektor-title">Utveckling inom offentlig sektor.</h2>
+<p>Har ni personal i behov av utbildning? Vi erbjuder distanskurser och lokalt hos er.</p>
+<p>Är er webbplats i behov av en upprustning? Vi löser det. Tillgänglighet och anpassning enligt WCAG är standard.</p>
+<div class="button-row">
+<a class="button" href="mailto:hej@designochkod.se?subject=F%C3%B6rfr%C3%A5gan%20fr%C3%A5n%20offentlig%20sektor">Prata med oss <span aria-hidden="true">↗</span></a>
+<a class="button button-secondary" href="#utbildning">Se vad vi lär ut</a>
+</div>
+</div>
+
+<div>
+<div class="topic-panel">
+<h3>Det här arbetar vi med</h3>
+<ul class="topic-list">
+<li>Tillgänglighet</li>
+<li>Funktionsanpassning</li>
+<li>Webb- &amp; Mobilappar</li>
+<li>Utbildning</li>
+<li>Certifiering</li>
+</ul>
+<div class="cert-panel">
+<span class="cert-badge" aria-hidden="true">✓</span>
+<p><strong>Prisvärda offerter. Utbildning likaså.</strong><br>
+Har ni personal i behov av certifiering inom HTML, CSS, 
+JavaScript, Python och/eller PHP? Det löser vi.
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="priser" aria-labelledby="priser-title">
+<div class="container">
+<div class="section-heading">
+<h2 id="priser-title">En enkel start. Uppdrag på offert.</h2>
+<p>
+Våra fastpriser gör det lätt att komma igång. Vid större uppdrag,
+särskilt sådana som innebär en mer komplett omstrukturering, 
+tar vi fram en offert utifrån omfattning.
+</p>
+</div>
+
+<div class="pricing-grid">
+<article class="price-card">
+<span class="price-label">För föreningar</span>
+<p class="price">4 999 kr</p>
+<p>
+Ett tydligt fastpris för föreningar som vill ta nästa steg med sin
+digitala närvaro.
+</p>
+<a class="button button-secondary" href="mailto:hej@designochkod.se?subject=F%C3%B6rfr%C3%A5gan%20fr%C3%A5n%20f%C3%B6rening">
+Fråga om föreningspris
+</a>
+</article>
+
+<article class="price-card featured">
+<span class="price-label">För företag</span>
+<p class="price">24 999 kr</p>
+<p>
+Fastpris för företag som behöver hjälp med webb, design eller digital
+utveckling.
+</p>
+<a
+class="button" href="mailto:hej@designochkod.se?subject=F%C3%B6rfr%C3%A5gan%20fr%C3%A5n%20f%C3%B6retag">
+Kontakta oss
+</a>
+</article>
+
+<article class="price-card">
+<span class="price-label">Större uppdrag</span>
+<p class="price">Offert</p>
+<p>För större projekt, inklusive AI, tar vi fram ett förslag tillsammans.</p>
+<a class="button button-secondary" href="mailto:hej@designochkod.se?subject=Offertf%C3%B6rfr%C3%A5gan">Begär offert</a>
+</article>
+</div>
+</div>
+</section>
+
+<section
+class="section section-muted"
+id="traffar"
+aria-labelledby="traffar-title"
+>
+<div class="container">
+<div class="section-heading">
+<h2 id="traffar-title">Från 12 år. The &lt;coding&gt; i Helsinborg, front- och backend.</h2>
+<p><strong>Uppdaterad: 2020-12-10</strong><br>Vi väntar på godkännande från Helsingborgshem att använda deras lokal på Tyringegatan som står tom och oanvänd sedan ett par månader tillbaka.</p>
+<p>Välkommen till återkommande träffar i Helsingborg där webbutveckling står som nummer två på schemat. Att dela sin kunskap och erfarenhet samt hjälpa andra är nummer 1.</p>
+</div>
+
+<div class="schedule-wrap">
+<table class="schedule">
+<thead>
+<tr>
+<th scope="col">Dag</th>
+<th scope="col">Innehåll</th>
+<th scope="col">Plats</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tisdag</strong></td>
+<td>HTML, CSS och JS: från mall till app</td>
+<td>Digitalt</td>
+</tr>
+<tr>
+<td><strong>Torsdag</strong></td>
+<td>Backend: installation &amp; konfiguration</td>
+<td>Digitalt</td>
+</tr>
+<tr>
+<td><strong>Söndag</strong></td>
+<td>Drift av en webbplats: best practice</td>
+<td><i>Kommer snart</i></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="schedule-note">
+Kontakta föreningen för aktuella tider, plats och information om kommande
+träffar.
+</p>
+</div>
+</section>
+
+<section
+class="section"
+id="bli-medlem"
+aria-labelledby="medlem-title">
+
+<div class="container">
+<div class="membership">
+<h2 id="medlem-title">Din nyfikenhet är allt du behöver ta med.</h2>
+<p>Bli medlem och lär dig mer om webben samtidigt som du träffar andra som vill skapa och
+dela kunskap. För 350 kr/år får du dessutom rabatt på certifieringar.
+</p>
+<a class="button" href="mailto:hej@designochkod.se?subject=Jag%20vill%20bli%20medlem&body=Hej!%20Jag%20%C3%A4r%20intresserad%20av%20att%20bli%20medlem.%20Ber%C3%A4tta%20g%C3%A4rna%20hur%20jag%20g%C3%A5r%20vidare.">
+Skicka medlemsförfrågan <span aria-hidden="true">↗</span>
+</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-about"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>designochkod.se</span></a><p>Tillhandahåller föreläsningar och utbildningar inom front- och backend, e-handel och AI för det ideella och privata näringslivet samt offentlig sektor.</p>
+<p>Organisationsnummer: <strong>802559-0376</strong></p>
+<div class="button-row">
+<a class="button button-secondary footer" href="https://signal.me/#p/+46708986885">Signal</a>
+<a class="button button-secondary footer" href="session-chat://user/058b42dad10b7f76b8bbd3405f16702dffea83d8c0b7eed229d6edf8cc0441e558">Session</a>
+<a class="button button-secondary footer" href="https://wa.me/46708986885">WhatsApp</a>
+<a class="button button-secondary footer" href="sms:+46708986885">SMS</a>
+</div>
+</div>
+<div class="footer-column">
+<h2>Utforska</h2>
+<nav class="footer-links" aria-label="Utforska">
+<a href="#om">Om föreningen</a>
+<a href="#utbildning">Utbildningar</a>
+<a href="#verktyg">Kodoptimerare</a>
+<a href="#priser">Priser</a>
+<a href="#traffar">Lokala träffar</a>
+</nav>
+</div>
+
+<div class="footer-column">
+<h2>Kontakt</h2>
+<div class="footer-links">
+<a href="tel:+46708986885">Ring oss</a>
+<a href="mailto:hej@designochkod.se">hej@designochkod.se</a>
+<a href="#bli-medlem">Bli medlem</a><span>Helsingborg, Sverige</span>
+</div>
+
+</div>
+</div>
+<div class="footer-bottom">
+<span>© <span id="year"></span> designochkod.se. Alla rättigheter förbehållna.</span>
+<span>Kunskap växer när vi delar den.</span>
+</div>
+</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const root = document.documentElement;
+const themeButton = document.querySelector("#theme-toggle");
+const savedTheme = localStorage.getItem("oppen-webb-theme");
+function updateThemeButton() {
+themeButton.setAttribute("aria-pressed", String(root.dataset.theme === "gray"));
+}
+if (savedTheme === "orange" || savedTheme === "gray") {
+root.dataset.theme = savedTheme;
+}
+updateThemeButton();
+themeButton.addEventListener("click", () => {
+const nextTheme = root.dataset.theme === "gray" ? "orange" : "gray";
+root.dataset.theme = nextTheme;
+localStorage.setItem("oppen-webb-theme", nextTheme);
+updateThemeButton();
+});
+document.querySelector("#year").textContent = new Date().getFullYear();
+const mobileMenu = document.querySelector("#mobile-menu");
+mobileMenu.querySelectorAll("a").forEach(link => {
+link.addEventListener("click", () => mobileMenu.hidePopover());
+});
+document.addEventListener("keydown", event => {
+if (event.key === "Escape" && mobileMenu.matches(":popover-open")) {
+mobileMenu.hidePopover();
+}});
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const fields = ["html-in", "html-out", "css-in", "css-out", "js-in", "js-out"];
+function update(id) {
+const element = $("#" + id);
+const size = new Blob([element.value]).size;
+const lines = element.value ? element.value.split(/\r\n|\r|\n/).length : 0;
+$("#" + id + "-stat").textContent = `${lines} rader · ${(size / 1024).toFixed(2)} KB`;
+}
+fields.forEach(id => {
+$("#" + id).addEventListener("input", () => update(id));
+update(id);
+});
+function toast(text, actions = []) {
+const element = $("#toast");
+element.replaceChildren(document.createTextNode(text));
+actions.forEach(item => {
+const button = document.createElement("button");
+button.type = "button";
+button.textContent = item.label;
+button.addEventListener("click", () => {
+item.action();
+element.classList.remove("show");
+});
+element.append(button);
+});
+const close = document.createElement("button");
+close.type = "button";
+close.textContent = "Stäng";
+close.setAttribute("aria-label", "Stäng meddelandet");
+close.addEventListener("click", () => element.classList.remove("show"));
+element.append(close);
+element.classList.add("show");
+clearTimeout(toast.timer);
+toast.timer = setTimeout(() => element.classList.remove("show"), 14000);
+}
+$("#file-input").addEventListener("change", async event => {
+const file = event.target.files[0];
+if (!file) return;
+const text = await file.text();
+const extension = file.name.split(".").pop().toLowerCase();
+if (["html", "htm"].includes(extension)) {
+const doc = new DOMParser().parseFromString(text, "text/html");
+const styles = [...doc.querySelectorAll("style")];
+const scripts = [...doc.querySelectorAll("script:not([src])")].filter(script => !script.type || /javascript|ecmascript/i.test(script.type));
+const css = styles.map(style => style.textContent).filter(Boolean).join("\n");
+const js = scripts.map(script => script.textContent).filter(Boolean).join("\n");
+if (css || js) {
+toast("Inline kod: dela upp eller behåll i HTML?", [
+{
+label: "Dela upp",
+action: () => {
+if (css) $("#css-in").value = css;
+if (js) $("#js-in").value = js;
+styles.forEach(style => style.textContent = "");
+scripts.forEach(script => script.textContent = "");
+$("#html-in").value = doc.documentElement.outerHTML;
+fields.forEach(update);
+}},
+{
+label: "Behåll i HTML",
+action: () => {
+$("#html-in").value = text;
+update("html-in");
+}}
+]);
+} else {
+$("#html-in").value = text;
+update("html-in");
+}
+} else if (extension === "css") {
+$("#css-in").value = text;
+update("css-in");
+} else if (["js", "mjs"].includes(extension)) {
+$("#js-in").value = text;
+update("js-in");
+} else {
+$("#html-in").value = text;
+update("html-in");
+}
+event.target.value = "";
+});
+all("[data-copy]").forEach(button => {
+button.addEventListener("click", async () => {
+try {
+await navigator.clipboard.writeText($("#" + button.dataset.copy).value);
+toast("Koden kopierades.");
+} catch {
+toast("Kopiering stöds inte.");
+}});
+});
+$("#clear").addEventListener("click", () => {
+fields.forEach(id => {
+$("#" + id).value = "";
+update(id);
+});
+$("#tool-status").textContent = "Alla fält rensade.";
+});
+let cssModule;
+async function loadCss() {
+if (cssModule) return cssModule;
+const module = await import("https://esm.run/lightningcss-wasm");
+await module.default();
+cssModule = module;
+return module;
+}
+$("#optimize").addEventListener("click", async () => {
+const status = $("#tool-status");
+const button = $("#optimize");
+button.disabled = true;
+status.textContent = "Laddar optimeringsverktyg...";
+try {
+const [terser, htmlModule, css] = await Promise.all([
+import("https://esm.sh/terser@5"),
+import("https://esm.sh/html-minifier-terser@7"),
+loadCss()
+]);
+const htmlMinify = htmlModule.minify || htmlModule.default?.minify || htmlModule.default;
+if (typeof htmlMinify !== "function") throw new Error("HTML-minifier inte laddad.");
+const html = $("#html-in").value;
+const cssText = $("#css-in").value;
+const js = $("#js-in").value;
+if (cssText) {
+const result = css.transform({
+filename: "style.css",
+code: new TextEncoder().encode(cssText),
+minify: true
+});
+$("#css-out").value = new TextDecoder().decode(result.code);
+} else {
+$("#css-out").value = "";
+}
+if (js) {
+const result = await terser.minify(js, {
+compress: $("#compress-js").checked,
+mangle: $("#mangle-js").checked
+});
+if (result.error) throw result.error;
+$("#js-out").value = result.code || "";
+} else {
+$("#js-out").value = "";
+}
+if (html) {
+$("#html-out").value = await htmlMinify(html, {
+collapseWhitespace: true,
+removeComments: !$("#keep-comments").checked,
+minifyCSS: true,
+minifyJS: true
+});
+} else {
+$("#html-out").value = "";
+}
+["html-out", "css-out", "js-out"].forEach(update);
+status.textContent = "Optimeringen klar. All kod har behandlats lokalt.";
+} catch (error) {
+status.textContent = `Optimeringen misslyckades: ${error.message || "Biblioteket kunde inte laddas."}`;
+} finally {
+button.disabled = false;
+}});
+</script>
+</body>
+</html>
