@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sv" dit="ltr">
+<html lang="sv" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -350,19 +350,13 @@ button {
   color: var(--text);
   box-shadow: var(--shadow);
   transform: translateX(100%);
-  transition: transform 220ms ease, overlay 220ms ease allow-discrete, display 220ms ease allow-discrete;
+  transition: transform 220ms ease, overlay 220ms ease, display 220ms ease;
 }
 
 .mobile-menu:popover-open {
   display: flex;
   flex-direction: column;
   transform: translateX(0);
-}
-
-@starting-style {
-  .mobile-menu:popover-open {
-    transform: translateX(100%);
-  }
 }
 
 .menu-top {
@@ -1492,7 +1486,7 @@ Prata om ett uppdrag <span aria-hidden="true">→</span>
 </article>
 </div>
 
-<div class="stats" aria-label="Föreningen i siffror">
+<div class="stats">
 <div class="stat">
 <strong>150</strong>
 <span>medlemmar</span>
@@ -1549,7 +1543,7 @@ Kolla in optimeringsverktyget nedan!
 <div class="cert-panel">
 <span class="cert-badge" aria-hidden="true">✓</span>
 <p>
-<strong>Certifierad kompetens</strong><br />
+<strong>Certifierad kompetens</strong><br>
 Föreningen är certifierad inom HTML, CSS, JavaScript, Python och PHP
 och är berättigad att utbilda och certifiera privatpersoner och anställda.
 </p>
